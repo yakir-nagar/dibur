@@ -153,4 +153,9 @@ class Capture:
         if not blocks:
             return np.zeros(0, dtype=np.float32)
         joined = np.concatenate(blocks).reshape(-1).astype(np.float32)
-        return _downsample(joined, self._stream_rate)
+        audio = _downsample(joined, self._stream_rate)
+        rms = float(np.sqrt(np.mean(audio ** 2))) if audio.size else 0.0
+        log.info("capture: device=%r rate=%d rms=%.5f%s",
+                 self.device_name or "system-default", self._stream_rate, rms,
+                 "  (near-silent!)" if rms < 1e-3 else "")
+        return audio

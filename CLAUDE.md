@@ -46,7 +46,12 @@ threads only via queued signals. App data: `~/Library/Application Support/Dibur`
   them transparent, or dark-theme pages render white-on-white.
 - Default hotkey is Right-Option because Ctrl+Space is the macOS input-source
   switcher on Hebrew/English machines.
-- venv is built with `--copies` so Homebrew python upgrades don't break it.
+- venv is built with `--copies`, but the copied binary still links the exact
+  versioned `Cellar/python@3.13/<ver>` framework path — **any brew operation
+  that upgrades or autoremoves python@3.13 kills the venv** (dyld "Library
+  missing" at launch). It happened live: `brew install gh` autoremoved
+  python@3.13. Recovery: `brew install python@3.13` (marks it user-requested,
+  autoremove-proof) then `rm -rf .venv && bash scripts/setup.sh`.
 
 ## Verification
 
