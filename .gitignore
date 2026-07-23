@@ -1,0 +1,15 @@
+.venv/
+models/
+config.json
+*.log
+*.log.*
+whisper.log
+__pycache__/
+*.pyc
+.DS_Store
+corrections.json
+dictionary.json
+history.db
+dist/
+dibur.log
+learning.json

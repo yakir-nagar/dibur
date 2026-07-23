@@ -1,0 +1,15 @@
+# Transcription engine: whisper.cpp bindings, built from source so the wheel
+# is compiled with Metal (the PyPI wheels are CPU-only). Build isolation pulls
+# cmake+ninja automatically; on Apple Silicon whisper.cpp enables Metal by default.
+pywhispercpp @ git+https://github.com/absadiki/pywhispercpp
+sounddevice>=0.4.6
+numpy>=1.26
+pyperclip>=1.8.2
+# (pynput removed: its macOS listener SIGTRAPs on input-source switches in macOS 26)
+
+# CGEventPost Cmd+V injection for paste.py (also the fallback event-tap backend).
+pyobjc-framework-Quartz>=10.0
+# Qt UI toolkit — native RTL/bidi rendering for Hebrew + menu-bar tray.
+PySide6-Essentials>=6.6
+# Offline Hebrew word-frequency lexicon (corrections layer, phase 4).
+wordfreq>=3.0
